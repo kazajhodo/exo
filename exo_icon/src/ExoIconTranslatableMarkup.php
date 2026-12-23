@@ -184,10 +184,15 @@ class ExoIconTranslatableMarkup extends TranslatableMarkup {
   /**
    * Render the object as the title only.
    *
-   * @return string
-   *   The translated string.
+   * @return string|array|null
+   *   The translated string, or the render array or NULL set as the text.
    */
   public function getText() {
+    // A render array or a missing label has nothing to translate, and core
+    // 11.5 requires a string.
+    if (is_null($this->string) || is_array($this->string)) {
+      return $this->string;
+    }
     return parent::render();
   }
 
